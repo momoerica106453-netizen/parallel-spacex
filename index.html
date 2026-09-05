@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SpaceX – Dual App & Clone | Multiple Accounts on Android</title>
+
+  <meta name="description"
+        content="SpaceX lets you clone apps and run multiple accounts on one Android phone. Keep work, personal, social and gaming accounts in separate spaces.">
+
+  <meta name="keywords"
+        content="dual app, app clone, app cloner, multiple accounts, parallel space, dual apps android">
+
+  <meta name="theme-color" content="#087d83">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Arial, sans-serif;
+      color: #102425;
+      background: #f6fbfa;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    /* NAV */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246,251,250,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #dfe9e7;
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    /* BUTTON */
+
+    .button {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 14px;
+      background: #102425;
+      color: white;
+      font-weight: 700;
+    }
+
+    .button-light {
+      background: white;
+      color: #102425;
+      border: 1px solid #dfe9e7;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 100px 0 90px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 100px;
+      background: #e4f3f0;
+      color: #3e6867;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 24px auto;
+      max-width: 850px;
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: .98;
+      letter-spacing: -4px;
+    }
+
+    .green {
+      color: #087d83;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: auto;
+      font-size: 20px;
+      color: #607170;
+    }
+
+    .hero-buttons {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .benefits {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      color: #667876;
+      font-size: 14px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 55px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .intro p {
+      color: #647676;
+      font-size: 18px;
+    }
+
+    /* FEATURES */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #dfe9e7;
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #e5f3f1;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #647676;
+    }
+
+    /* HOW */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .step {
+      min-height: 220px;
+      padding: 28px;
+      border-radius: 24px;
+      background: #102425;
+      color: white;
+    }
+
+    .number {
+      color: #b7dcd7;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .step h3 {
+      margin: 15px 0 8px;
+      font-size: 25px;
+    }
+
+    .step p {
+      color: #c6d6d4;
+    }
+
+    /* USE CASE */
+
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 15px;
+    }
+
+    .case {
+      background: white;
+      border: 1px solid #dfe9e7;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .case strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .case span {
+      color: #647676;
+      font-size: 14px;
+    }
+
+    /* PRIVACY */
+
+    .privacy {
+      background: #102f30;
+      color: white;
+      border-radius: 30px;
+      padding: 50px;
+    }
+
+    .privacy p {
+      color: #c8d8d6;
+      max-width: 700px;
+    }
+
+    /* CTA */
+
+    .final {
+      text-align: center;
+    }
+
+    .final-box {
+      padding: 70px 25px;
+      border-radius: 32px;
+      background: linear-gradient(
+        135deg,
+        #d9f3ee,
+        #eff8bd
+      );
+    }
+
+    .final p {
+      color: #526665;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid #dfe9e7;
+      padding: 30px 0;
+      color: #71817f;
+      font-size: 14px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    @media(max-width:800px) {
+
+      .nav-links a:not(.button) {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .features,
+      .steps,
+      .cases {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy {
+        padding: 30px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpaceX - Dual App & Clone",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android",
+    "description":
+    "Clone apps and run multiple accounts on one Android phone.",
+    "downloadUrl":
+    "https://play.google.com/store/apps/details?id=com.momoerica.cloner.gp"
+  }
+  </script>
+
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav">
+
+    <div class="logo">
+      SpaceX
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#features">
+        Features
+      </a>
+
+      <a href="#how">
+        How it works
+      </a>
+
+      <a href="#privacy">
+        Privacy
+      </a>
+
+      <a
+        class="button"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.cloner.gp"
+      >
+        Get the App
+      </a>
+
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <div class="container">
+
+    <span class="tag">
+      Android app cloning, made simple
+    </span>
+
+    <h1>
+      Small switches.<br>
+      <span class="green">
+        Smoother work.
+      </span>
+    </h1>
+
+    <p>
+      Run different accounts of the same app
+      on one phone — without repeatedly logging
+      out or carrying a second device.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a
+        class="button"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.cloner.gp"
+      >
+        Get it on Google Play →
+      </a>
+
+      <a
+        class="button button-light"
+        href="#how"
+      >
+        See how it works
+      </a>
+
+    </div>
+
+    <div class="benefits">
+
+      <span>✓ Multiple Spaces</span>
+
+      <span>✓ One-tap switching</span>
+
+      <span>✓ Lightweight</span>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        One phone.
+        More than one digital life.
+      </h2>
+
+      <p>
+        Keep work, personal, social and gaming
+        accounts organized without constantly
+        signing in and out.
+      </p>
+
+    </div>
+
+
+    <div class="features">
+
+      <div class="card">
+
+        <div class="icon">◫</div>
+
+        <h3>
+          Clone your apps
+        </h3>
+
+        <p>
+          Create additional instances of
+          supported Android apps for
+          separate accounts.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">⇄</div>
+
+        <h3>
+          Switch in one tap
+        </h3>
+
+        <p>
+          Move between different accounts
+          without repeatedly logging out.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">◎</div>
+
+        <h3>
+          Separate Spaces
+        </h3>
+
+        <p>
+          Organize work, personal and other
+          accounts into independent Spaces.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">⚡</div>
+
+        <h3>
+          Ready in seconds
+        </h3>
+
+        <p>
+          Simple setup makes managing multiple
+          accounts fast and approachable.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">▱</div>
+
+        <h3>
+          Lightweight
+        </h3>
+
+        <p>
+          Designed for everyday use without
+          unnecessary complexity.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">✦</div>
+
+        <h3>
+          Multiple use cases
+        </h3>
+
+        <p>
+          Useful for messaging, social media,
+          browsers, shopping and gaming.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW -->
+
+<section id="how">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        Three steps to a cleaner workflow.
+      </h2>
+
+      <p>
+        Create a Space, add your apps,
+        and switch whenever your context changes.
+      </p>
+
+    </div>
+
+
+    <div class="steps">
+
+      <div class="step">
+
+        <span class="number">
+          STEP 01
+        </span>
+
+        <h3>
+          Create a Space
+        </h3>
+
+        <p>
+          Create a work, personal,
+          client or gaming Space.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <span class="number">
+          STEP 02
+        </span>
+
+        <h3>
+          Clone your apps
+        </h3>
+
+        <p>
+          Add the apps you want to use
+          with another account.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <span class="number">
+          STEP 03
+        </span>
+
+        <h3>
+          Switch instantly
+        </h3>
+
+        <p>
+          Move between Spaces without
+          repeatedly logging in and out.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- USE CASES -->
+
+<section>
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        When one account isn't enough.
+      </h2>
+
+    </div>
+
+
+    <div class="cases">
+
+      <div class="case">
+
+        <strong>
+          💬 Work + personal messaging
+        </strong>
+
+        <span>
+          Keep different messaging accounts
+          available on the same phone.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          📱 Social media
+        </strong>
+
+        <span>
+          Manage multiple profiles without
+          constant account switching.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          💼 Business accounts
+        </strong>
+
+        <span>
+          Separate different business
+          or client profiles.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          🎮 Gaming
+        </strong>
+
+        <span>
+          Keep different gaming accounts
+          organized on one device.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          ✈️ Travel
+        </strong>
+
+        <span>
+          Separate local and home accounts
+          while traveling.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          🌐 Browsing
+        </strong>
+
+        <span>
+          Maintain separate browser sessions
+          for different contexts.
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PRIVACY -->
+
+<section id="privacy">
+
+  <div class="container">
+
+    <div class="privacy">
+
+      <h2>
+        Your Spaces.
+        Your workflow.
+      </h2>
+
+      <p>
+        SpaceX is designed around separate
+        app Spaces. For the latest information
+        about data collection, sharing and
+        security practices, please review
+        the Data Safety section on Google Play.
+      </p>
+
+      <br>
+
+      <a
+        class="button"
+        style="background:white;color:#102425"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.cloner.gp"
+      >
+        View on Google Play →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final">
+
+  <div class="container">
+
+    <div class="final-box">
+
+      <h2>
+        Stop juggling two phones.
+      </h2>
+
+      <p>
+        Run multiple accounts and organize
+        your Android life with SpaceX.
+      </p>
+
+      <a
+        class="button"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.cloner.gp"
+      >
+        Download SpaceX →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <div class="container footer">
+
+    <div>
+      © 2026 SpaceX – Dual App & Clone
+    </div>
+
+    <div>
+
+      <a href="https://momoericadev.github.io/">
+        Privacy Policy
+      </a>
+
+      &nbsp; · &nbsp;
+
+      <a href="mailto:momoerica106453@gmail.com">
+        Support
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
