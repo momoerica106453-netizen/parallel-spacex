@@ -1,1 +1,1 @@
-google.com, pub-你的真实发布商ID, DIRECT, f08c47fec0942fa0
+google.com, pub-2571889841106376, DIRECT, f08c47fec0942fa0
