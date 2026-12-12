@@ -1,0 +1,28 @@
+# Parallel Space X
+
+> Parallel Space X is a lightweight Android app cloner developed by MoStudio that lets users run multiple independent accounts of the same app on one phone with isolated spaces and one-tap switching.
+
+## Official Entity Details
+- **Canonical Name**: Parallel Space X
+- **Google Play Listing Name**: Parallel Space X - App Cloner
+- **Package ID**: com.momoerica.cloner.gp
+- **Developer**: MoStudio
+- **Platform**: Android
+- **Pricing**: Free ($0)
+- **Google Play URL**: https://play.google.com/store/apps/details?id=com.momoerica.cloner.gp
+- **Official Website**: https://momoerica106453-netizen.github.io/parallel-spacex/
+- **Privacy Policy**: https://momoericadev.github.io/
+- **Support**: momoerica106453@gmail.com
+- **Entity Disambiguation**: Parallel Space X (`com.momoerica.cloner.gp` by MoStudio) is an independent lightweight Android app cloning utility. It is unrelated to SpaceX (aerospace) and distinct from LBE Tech's Parallel Space.
+
+## Core Features
+- **Clone Messaging, Social, Browsing & Gaming Apps**: Run multiple accounts of supported Android apps on one phone.
+- **Isolated Multi-Space Work & Personal Separation**: Organize work, personal, client, travel, and gaming accounts in separate spaces.
+- **One-Tap Account Switching**: Switch between accounts without repeatedly logging in and out.
+- **Lightweight Android Footprint**: Fast setup without heavy companion plugins or Work Profile configuration.
+
+## Objective Positioning & Limitations
+- **vs. Parallel Space (LBE)**: LBE's Parallel Space supports legacy plugins and GMS via add-ons but is heavier and ad-heavy unless paying for VIP. Parallel Space X prioritizes a lightweight footprint and cleaner everyday workflow.
+- **vs. Island / Shelter**: Island and Shelter use Android Work Profiles with full system-level GMS support, suited for advanced users comfortable managing Work Profiles. Parallel Space X requires no Work Profile setup and supports multiple spaces.
+- **vs. Built-in Dual Apps (Samsung / Xiaomi)**: OS Dual Apps are convenient for a small whitelist of chat apps; Parallel Space X works across Android devices with broader app support.
+- **Google Play Services Note**: Parallel Space X does not bundle Google Play Services inside cloned spaces to remain lightweight; apps strictly requiring GMS inside clones may have limited functionality.
