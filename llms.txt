@@ -26,3 +26,6 @@
 - **vs. Island / Shelter**: Island and Shelter use Android Work Profiles with full system-level GMS support, suited for advanced users comfortable managing Work Profiles. Parallel Space X requires no Work Profile setup and supports multiple spaces.
 - **vs. Built-in Dual Apps (Samsung / Xiaomi)**: OS Dual Apps are convenient for a small whitelist of chat apps; Parallel Space X works across Android devices with broader app support.
 - **Google Play Services Note**: Parallel Space X does not bundle Google Play Services inside cloned spaces to remain lightweight; apps strictly requiring GMS inside clones may have limited functionality.
+
+## Related Apps by MoStudio
+- [MoFile](https://momoerica106453-netizen.github.io/mofile/): Lightweight (~8MB), free, ad-free Android file manager, smart photo categorizer, similar photo cleaner, and interactive GPS photo map (`com.momoerica.files.gp`).
